@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{title}}</title>
+</head>
+<body>
+        <h1>hello world about </h1>
+        <h2>this about page template</h2>
+
+        {% for studentcourse in course %}
+             <p> {{ studentcourse }} </p>
+        {% endfor %}
+
+        <hr>
+<div>
+    <h2>Mark Range</h2>
+    {% for stumark in mark %}
+        {% if stumark >= 76 %}
+        <p style="color:green"> students mark {{stumark}} </p>
+        {% elif stumark < 75 and stumark > 50 %}
+        <p style="color:orange">students mark {{stumark}}</p>
+        {% else %}
+        <p style="color:red"> students mark {{stumark}}</p>
+        {% endif %}
+    {% endfor %}
+</div>
+</body>
+</html>
