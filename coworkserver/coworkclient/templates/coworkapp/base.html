@@ -1,0 +1,73 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{% static 'assets/logo.png' %}" type="image/x-icon">
+    <title> {% block Title %} {{Title}} {% endblock %} </title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="
+        https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css
+        " rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="img"><a href="{% url 'cowork' %}"><img src="{% static 'assets/logo.png' %}" alt="logo"></a>
+            </div>
+            <div class="mobileicon"><i class="bi bi-justify-right" id="myicons"></i></div>
+        </div>
+        <div class="menus" id="mymenus">
+            <ul>
+                <li><a href="{% url 'cowork' %}">Home</a></li>
+                <li><a href="{% url 'coworkabout' %}">About</a></li>
+                <li><a href="{% url 'coworkservice' %}">Service</a></li>
+                <li class="mainlist"><a href="{% url 'coworkabout' %}">Works</a>
+                    <ul class="sublist">
+                        <li><a href="{% url 'cowork' %}">Web workd</a></li>
+                        <li><a href="{% url 'cowork' %}">Apps </a></li>
+                        <li><a href="{% url 'cowork' %}">Mobile </a></li>
+                    </ul>
+                </li>
+                <li class="btn"><a href="{% url 'coworkcontact' %}">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    {% block contents %}
+
+    {% endblock %}
+
+
+    <footer>
+        <div class="footerbox">
+            <img src="{% static 'assets/logo.png' %}" alt="logo">
+            <ul>
+                <li><a href="{% url 'cowork' %}">Home</a></li>
+                <li><a href="{% url 'cowork' %}">About</a></li>
+                <li><a href="{% url 'cowork' %}">Service</a></li>
+                <li><a href="{% url 'cowork' %}">Works</a></li>
+                <li><a href="{% url 'cowork' %}">Contact</a></li>
+            </ul>
+            <div class="icons">
+                <div class="icon"><i class="bi bi-x-octagon"></i></div>
+                <div class="icon"><i class="bi bi-whatsapp"></i></div>
+                <div class="icon"><i class="bi bi-facebook"></i></div>
+                <div class="icon"><i class="bi bi-x-octagon"></i></div>
+            </div>
+            <div class="bottonfooter">
+                <p>all right reserved from Pythonbackend@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>

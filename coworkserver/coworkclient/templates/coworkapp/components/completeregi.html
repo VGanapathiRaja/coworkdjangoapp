@@ -1,0 +1,83 @@
+{% extends 'coworkapp/base.html' %}
+{% block Title %} Co-Work | Sign In {% endblock %}
+{% block contents %}
+
+<section>
+    <div class="formsections">
+
+        <div class="form-container">
+
+            <div class="form-icon">✦</div>
+
+            <h2>Welcome Co-Workers!</h2>
+            <h5>Complete in to your Co-Work account</h5>
+
+            <div class="register-box ">
+
+                <h2>Create Your Account</h2>
+
+                {% if messages %}
+                {% for message in messages %}
+                <p class="message">{{ message }}</p>
+                {% endfor %}
+                {% endif %}
+
+                <form method="POST" enctype="multipart/form-data" novalidate>
+
+                    {% csrf_token %}
+
+                    <div class="inputs">
+                        <label>Full Name</label>
+                        <input type="text" name="fullname" placeholder="Enter full name" required>
+                        <small class="error" id="emailError"></small>
+                    </div>
+                    <div class="inputs">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="Enter email" required>
+                        <small class="error" id="emailError"></small>
+                    </div>
+                    <div class="inputs">
+                        <label>Mobile Number</label>
+                        <input type="tel" name="mobile" placeholder="Enter mobile number" required>
+                        <small class="error" id="emailError"></small>
+                    </div>
+                    <div class="inputs">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="Create username" required>
+                        <small class="error" id="emailError"></small>
+                    </div>
+                    <div class="inputs">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Enter password" required>
+                        <small class="error" id="emailError"></small>
+                    </div>
+                    <div class="inputs">
+                        <label>Confirm Password</label>
+                        <input type="password" name="confirm_password" placeholder="Confirm password" required>
+                        <small class="error" id="emailError"></small>
+                    </div>
+                    <div class="inputs">
+                        <label>Upload Profile Image</label>
+
+                        <img id="preview" class="preview" src="https://placehold.co/100x100?text=Profile">
+
+                        <input type="file" name="profile_image" accept="image/*" onchange="previewImage(event)"
+                            required>
+                        <small class="error" id="emailError"></small>
+                    </div>
+                    <div class="inputs">
+                        <button type="submit" class="submit-btn">
+                            Complete Registration
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

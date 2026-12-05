@@ -38,7 +38,7 @@ class Contactclass(View):
 def Home(request):
     Title = "hello Index Page 😇😇😇"
     Trainees = ["Ganapathi","Prem","kalvi","vickey","Dinesh","Logan", "Priya"]
-    return render(request,"index.html",{"myTitle":Title,"myTrainees":Trainees})
+    return render(request,"commontopics/index.html",{"myTitle":Title,"myTrainees":Trainees})
     # return render(request,"index.html", {"Title" : "Hello Home Page 😎😍"})
 
 def About(request):
@@ -49,7 +49,7 @@ def About(request):
         "mark" :(34,56,78,90,32,45,59)
     }
 
-    return render(request,"about.html",datas)
+    return render(request,"commontopics/about.html",datas)
 
 def Service(request):
     mysevices = ['Home', 'Urban', 'web','Washing']
@@ -58,4 +58,30 @@ def Service(request):
     return render(request,"service.html",context={"Title":"My service","service":mysevices})
 
 def Contact(request):
-    return render(request,"conduct.html")
+    return render(request,"commontopics/conduct.html")
+
+
+
+# Main app content 
+def coHome(request):
+    return render(request,'coworkapp/index.html')
+
+def  coAbout(request):
+    return render(request,'coworkapp/about.html')
+
+def  coService(request):
+    return render(request,'coworkapp/service.html')
+
+def  coContact(request):
+    return render(request,'coworkapp/contact.html')
+
+def coSignin(request):
+    return render(request,'coworkapp/components/signinform.html')
+
+def coCompleteregi(request):
+    return render(request,'coworkapp/components/completeregi.html')
+
+
+
+
+

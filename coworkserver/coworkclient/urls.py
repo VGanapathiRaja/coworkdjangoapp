@@ -2,6 +2,9 @@ from django.urls import  path
 from .views import Index, Homefunc, Aboutfunc, Contactfunc, Aboutclass
 from .views import Homeclass,Aboutclass,Contactclass
 from .views import Home,About,Service,Contact
+# from .views import coHome
+from . import views
+
 
 urlpatterns =[
     path('',Index,name='index'),
@@ -17,5 +20,14 @@ urlpatterns =[
     path('aboutpage/',About,name='aboutpage'),
     path('servicepage/',Service,name='servicepage'),
     path('contactpage/',Contact,name='contactpage'),
+
+    # main app
+
+    path('cowork/', views.coHome, name="cowork"),
+    path('coworkabout/', views.coAbout, name="coworkabout"),
+    path('coworkservice/', views.coService, name="coworkservice"),
+    path('coworkcontact/', views.coContact, name="coworkcontact"),
+    path('coworksignin/', views.coSignin, name="coworksignin"),
+    path('coworkcompleteregi/', views.coCompleteregi, name="coworkcompleteregi"),
 
 ]

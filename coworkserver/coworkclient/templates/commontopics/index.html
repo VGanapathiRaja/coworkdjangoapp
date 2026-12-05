@@ -1,0 +1,57 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title> {{myTitle}} </title>
+    <style>
+        h1 {
+            color: green;
+            padding: 10px;
+        }
+    </style>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</head>
+
+<body>
+    <h1>hello world index </h1>
+    <h2>this index page template</h2>
+    <div>
+        <p>Static Contents</p>
+        <h1 style="background-color: orange;color: blue">Hello ganapathi</h1>
+        <h1>hello Naveen</h1>
+        <h1>hello Sibi</h1>
+        <h1>Hello balaanath</h1>
+        <h1>Hello kishoew</h1>
+        <h1>Hello ranga</h1>
+    </div>
+
+    <div>
+        <img src="{%static 'images/car.jpg'%}" alt="car image">
+    </div>
+
+    <hr>
+    <!--        <div>-->
+    <!--           <p>Dynamic Contents</p>-->
+    <!--            {# -->
+    <!--            -->
+    <!--            {% if  myTrainees %}-->
+    <!--                <h1>Hello {{ myTrainees }} </h1>-->
+    <!--            {% endif %}-->
+
+    <!--            #}-->
+    <!--       </div>-->
+
+    <div>
+        <p>Dynamic Contents</p>
+        {% for trainees in myTrainees %}
+        <h1>Hello {{ trainees }} </h1>
+        {% endfor %}
+    </div>
+</body>
+
+</html>
